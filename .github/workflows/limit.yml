@@ -1,0 +1,39 @@
+# Takes the installer down after 10 downloads, or the day before that copy of Chops stops working.
+name: download limit
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to check
+        default: tester
+      limit:
+        description: Downloads allowed
+        default: '10'
+permissions:
+  contents: write
+concurrency: limit
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || 'tester' }}
+      LIMIT: ${{ inputs.limit || '10' }}
+      LAST_DAY: '2027-01-20'
+    steps:
+      - run: |
+          set -euo pipefail
+          files=$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '.assets | length')
+          if [ "$files" -eq 0 ]; then echo "already closed"; exit 0; fi
+          count=$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '[.assets[].download_count] | add')
+          echo "$count of $LIMIT downloads"
+          if [ "$count" -lt "$LIMIT" ] && [[ "$(date -u +%F)" < "$LAST_DAY" ]]; then exit 0; fi
+          gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '.assets[].id' | while read -r id; do
+            gh api -X DELETE "repos/$GH_REPO/releases/assets/$id"
+          done
+          gh release edit "$TAG" --notes "The tester copies are all gone. Thanks for the interest: Chops drops in January."
+          echo "closed"
