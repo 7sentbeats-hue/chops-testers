@@ -22,7 +22,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag || 'tester' }}
-      LIMIT: ${{ inputs.limit || '10' }}
+      LIMIT: ${{ inputs.limit || '25' }}
       LAST_DAY: '2027-01-20'
     steps:
       - run: |
