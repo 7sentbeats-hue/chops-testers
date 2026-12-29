@@ -10,7 +10,7 @@ on:
         default: tester
       limit:
         description: Downloads allowed
-        default: '10'
+        default: '20'
 permissions:
   contents: write
 concurrency: limit
