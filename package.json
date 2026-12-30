@@ -1,0 +1,15 @@
+{
+  "name": "chops-testers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "smtp-server": "^3.23.5"
+  }
+}

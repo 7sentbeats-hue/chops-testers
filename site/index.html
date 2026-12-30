@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>chops testers</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0a0b; color: #f0f0f2; font: 16px/1.4 Inter, "Segoe UI", system-ui, sans-serif; }
+  main { box-sizing: border-box; width: min(400px, 100% - 32px); padding: 28px; border: 1px solid #333338; border-radius: 18px; background: #141417; }
+  h1 { margin: 0 0 12px; color: #e6d24a; font-size: 32px; letter-spacing: -.04em; line-height: 1; }
+  input, button { box-sizing: border-box; width: 100%; padding: 11px 16px; border-radius: 22px; font: inherit; }
+  input { border: 1px solid #55555c; background: #2a2a2f; color: inherit; }
+  button { margin-top: 10px; border: 0; background: #e6d24a; color: #0a0a0b; font-weight: 600; cursor: pointer; }
+  small { display: block; margin-top: 12px; color: #a0a0a8; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>thank you.</h1>
+  <p>you're one of the first to dig with chops. test it free for 14 days, tell me what you think, and you get the founder price when it drops in january.</p>
+  <form name="chops-testers" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="name" value="">
+    <label class="hide">leave this empty <input name="bot-field"></label>
+    <input type="email" name="email" required maxlength="254" placeholder="your email" aria-label="your email">
+    <button>test it free.</button>
+  </form>
+  <small>only used for chops, your founder price and news from 7SENT.</small>
+</main>
+</body>
+</html>
