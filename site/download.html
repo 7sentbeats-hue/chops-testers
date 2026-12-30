@@ -51,7 +51,7 @@
     document.querySelectorAll(".mac").forEach(e => e.classList.remove("hide"));
     document.querySelector("#again a").href = `https://github.com/${repo}/releases/download/tester/${file}`;
   }
-  // Only 20 downloads: the second way in shows up late, so nobody uses two by accident.
+  // Downloads are limited: the second way in shows up late, so nobody uses two by accident.
   const start = () => {
     location.href = document.querySelector("#again a").href;
     setTimeout(() => { document.getElementById("again").className = ""; }, 10000);
@@ -59,7 +59,7 @@
   if (!mac && !/Windows/.test(navigator.userAgent)) {
     say("open this on your computer.", "chops runs on windows and mac. open the link in your email on your computer, or go to chops-testers.netlify.app/download there.");
   } else {
-    // The installers are taken down after 20 downloads. If GitHub can't be asked, just try.
+    // The installers are taken down when the downloads run out. If GitHub can't be asked, just try.
     fetch(`https://api.github.com/repos/${repo}/releases/tags/tester`)
       .then(r => r.ok ? r.json() : null).catch(() => null)
       .then(r => r && !r.assets.some(a => a.name === file) ? say("all gone.", "every tester copy has been taken. if you signed up, your founder price still comes to your email in january.") : start());
