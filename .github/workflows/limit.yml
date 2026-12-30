@@ -1,4 +1,4 @@
-# Takes the installer down after 10 downloads, or the day before that copy of Chops stops working.
+# Takes the installer down after 1,000 downloads, or the day before that copy of Chops stops working.
 name: download limit
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
         default: tester
       limit:
         description: Downloads allowed
-        default: '20'
+        default: '1000'
 permissions:
   contents: write
 concurrency: limit
@@ -22,7 +22,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag || 'tester' }}
-      LIMIT: ${{ inputs.limit || '20' }}
+      LIMIT: ${{ inputs.limit || '1000' }}
       LAST_DAY: '2027-01-20'
     steps:
       - run: |
