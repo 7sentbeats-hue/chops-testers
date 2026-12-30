@@ -1,6 +1,6 @@
 # chops testers
 
-The 14-day tester version of Chops, a plugin for digging up samples, by 7SENT. Windows only.
+The 14-day tester version of Chops, a plugin for digging up samples, by 7SENT. For Windows and Mac.
 
 There are 20 downloads. When they're gone, the installer comes down by itself.
 
